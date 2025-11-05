@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belajar Artificial Intelligence</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            margin-bottom: 2rem;
+            animation: slideDown 0.5s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            color: #667eea;
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        nav {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .nav-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        .nav-btn.active {
+            background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+        }
+
+        .content-section {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            margin-bottom: 2rem;
+            display: none;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        h2 {
+            color: #667eea;
+            margin-bottom: 1.5rem;
+            font-size: 2rem;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 0.5rem;
+        }
+
+        h3 {
+            color: #764ba2;
+            margin-top: 1.5rem;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        p {
+            margin-bottom: 1rem;
+            text-align: justify;
+        }
+
+        .card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            border-left: 5px solid #667eea;
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateX(5px);
+        }
+
+        .card h4 {
+            color: #667eea;
+            margin-bottom: 0.5rem;
+        }
+
+        ul {
+            margin-left: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, #ffd89b 0%, #19547b 100%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: bold;
+        }
+
+        .example-box {
+            background: #f8f9fa;
+            border-left: 4px solid #764ba2;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 5px;
+        }
+
+        footer {
+            text-align: center;
+            color: white;
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .nav-btn {
+                padding: 10px 16px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🤖 Artificial Intelligence</h1>
+            <p class="subtitle">Panduan Lengkap Memahami Kecerdasan Buatan</p>
+        </header>
+
+        <nav>
+            <button class="nav-btn active" onclick="showSection('intro')">Pengenalan</button>
+            <button class="nav-btn" onclick="showSection('history')">Sejarah</button>
+            <button class="nav-btn" onclick="showSection('types')">Jenis-jenis AI</button>
+            <button class="nav-btn" onclick="showSection('ml')">Machine Learning</button>
+            <button class="nav-btn" onclick="showSection('applications')">Aplikasi AI</button>
+            <button class="nav-btn" onclick="showSection('future')">Masa Depan</button>
+        </nav>
+
+        <div id="intro" class="content-section active">
+            <h2>Apa itu Artificial Intelligence?</h2>
+            <p><span class="highlight">Artificial Intelligence (AI)</span> atau Kecerdasan Buatan adalah cabang ilmu komputer yang berfokus pada pembuatan mesin atau sistem yang dapat melakukan tugas-tugas yang biasanya memerlukan kecerdasan manusia.</p>
+            
+            <div class="card">
+                <h4>🎯 Definisi AI</h4>
+                <p>AI adalah simulasi proses kecerdasan manusia oleh mesin, terutama sistem komputer. Proses ini meliputi pembelajaran (acquisition of information and rules), penalaran (menggunakan aturan untuk mencapai kesimpulan), dan koreksi diri.</p>
+            </div>
+
+            <h3>Karakteristik Utama AI</h3>
+            <ul>
+                <li><strong>Pembelajaran:</strong> Kemampuan untuk belajar dari data dan pengalaman</li>
+                <li><strong>Penalaran:</strong> Kemampuan untuk membuat keputusan logis</li>
+                <li><strong>Persepsi:</strong> Kemampuan untuk memahami lingkungan melalui sensor</li>
+                <li><strong>Bahasa Alami:</strong> Kemampuan untuk memahami dan menghasilkan bahasa manusia</li>
+                <li><strong>Adaptasi:</strong> Kemampuan untuk menyesuaikan diri dengan situasi baru</li>
+            </ul>
+        </div>
+
+        <div id="history" class="content-section">
+            <h2>Sejarah Perkembangan AI</h2>
+            
+            <div class="card">
+                <h4>📅 1950-an: Era Pionir</h4>
+                <p>Alan Turing memperkenalkan "Turing Test" untuk mengukur kecerdasan mesin. Istilah "Artificial Intelligence" pertama kali digunakan oleh John McCarthy pada konferensi Dartmouth tahun 1956.</p>
+            </div>
+
+            <div class="card">
+                <h4>📅 1960-1970-an: Masa Kejayaan Awal</h4>
+                <p>Pengembangan sistem pakar pertama dan program AI yang dapat memainkan catur. Penelitian fokus pada pemrosesan bahasa alami dan robotika.</p>
+            </div>
+
+            <div class="card">
+                <h4>📅 1980-1990-an: AI Winter & Kebangkitan</h4>
+                <p>Periode penurunan minat dan pendanaan AI (AI Winter), diikuti dengan kebangkitan melalui machine learning dan neural networks.</p>
+            </div>
+
+            <div class="card">
+                <h4>📅 2000-an hingga Sekarang: Deep Learning Revolution</h4>
+                <p>Era big data dan komputasi yang powerful memungkinkan perkembangan pesat deep learning. AI mulai diterapkan secara luas dalam kehidupan sehari-hari.</p>
+            </div>
+
+            <div class="example-box">
+                <strong>💡 Pencapaian Penting:</strong>
+                <ul>
+                    <li>1997: Deep Blue mengalahkan juara catur dunia Garry Kasparov</li>
+                    <li>2011: IBM Watson memenangkan Jeopardy!</li>
+                    <li>2016: AlphaGo mengalahkan juara Go dunia Lee Sedol</li>
+                    <li>2020-an: ChatGPT dan AI generatif menjadi mainstream</li>
+                </ul>
+            </div>
+        </div>
+
+        <div id="types" class="content-section">
+            <h2>Jenis-jenis Artificial Intelligence</h2>
+
+            <h3>Berdasarkan Kemampuan</h3>
+            
+            <div class="card">
+                <h4>1. Narrow AI (Weak AI)</h4>
+                <p>AI yang dirancang untuk tugas spesifik. Ini adalah satu-satunya jenis AI yang ada saat ini.</p>
+                <div class="example-box">
+                    <strong>Contoh:</strong> Siri, Alexa, sistem rekomendasi Netflix, pengenalan wajah
+                </div>
+            </div>
+
+            <div class="card">
+                <h4>2. General AI (Strong AI)</h4>
+                <p>AI dengan kemampuan kognitif setara manusia yang dapat melakukan berbagai tugas intelektual.</p>
+                <div class="example-box">
+                    <strong>Status:</strong> Masih dalam tahap penelitian dan belum tercapai
+                </div>
+            </div>
+
+            <div class="card">
+                <h4>3. Super AI</h4>
+                <p>AI hipotesis yang melampaui kecerdasan manusia dalam semua aspek.</p>
+                <div class="example-box">
+                    <strong>Status:</strong> Konsep teoritis untuk masa depan
+                </div>
+            </div>
+
+            <h3>Berdasarkan Fungsi</h3>
+            <ul>
+                <li><strong>Reactive Machines:</strong> AI yang bereaksi terhadap situasi tanpa memori</li>
+                <li><strong>Limited Memory:</strong> AI yang dapat menggunakan pengalaman masa lalu</li>
+                <li><strong>Theory of Mind:</strong> AI yang dapat memahami emosi dan pikiran (dalam pengembangan)</li>
+                <li><strong>Self-Aware:</strong> AI dengan kesadaran diri (konsep futuristik)</li>
+            </ul>
+        </div>
+
+        <div id="ml" class="content-section">
+            <h2>Machine Learning</h2>
+            <p>Machine Learning adalah subset dari AI yang memungkinkan sistem untuk belajar dan meningkatkan dari pengalaman tanpa diprogram secara eksplisit.</p>
+
+            <h3>Jenis-jenis Machine Learning</h3>
+
+            <div class="card">
+                <h4>1. Supervised Learning (Pembelajaran Terawasi)</h4>
+                <p>Model dilatih dengan data yang sudah dilabeli. Sistem belajar dari contoh input-output.</p>
+                <div class="example-box">
+                    <strong>Contoh Aplikasi:</strong> Klasifikasi email spam, prediksi harga rumah, pengenalan gambar
+                </div>
+            </div>
+
+            <div class="card">
+                <h4>2. Unsupervised Learning (Pembelajaran Tidak Terawasi)</h4>
+                <p>Model menemukan pola tersembunyi dalam data yang tidak dilabeli.</p>
+                <div class="example-box">
+                    <strong>Contoh Aplikasi:</strong> Segmentasi pelanggan, deteksi anomali, sistem rekomendasi
+                </div>
+            </div>
+
+            <div class="card">
+                <h4>3. Reinforcement Learning (Pembelajaran Penguatan)</h4>
+                <p>Model belajar melalui trial and error dengan sistem reward dan punishment.</p>
+                <div class="example-box">
+                    <strong>Contoh Aplikasi:</strong> Game AI, robot otonom, trading algoritmik
+                </div>
+            </div>
+
+            <h3>Deep Learning</h3>
+            <p>Deep Learning adalah subset dari machine learning yang menggunakan neural networks dengan banyak layer. Ini memungkinkan pemrosesan data kompleks seperti gambar, suara, dan teks.</p>
+            
+            <div class="example-box">
+                <strong>🔥 Teknologi Populer:</strong>
+                <ul>
+                    <li>Convolutional Neural Networks (CNN) untuk computer vision</li>
+                    <li>Recurrent Neural Networks (RNN) untuk data sekuensial</li>
+                    <li>Transformer untuk pemrosesan bahasa alami</li>
+                    <li>Generative Adversarial Networks (GAN) untuk generasi konten</li>
+                </ul>
+            </div>
+        </div>
+
+        <div id="applications" class="content-section">
+            <h2>Aplikasi AI dalam Kehidupan Sehari-hari</h2>
+
+            <div class="card">
+                <h4>🏥 Kesehatan</h4>
+                <p>Diagnosis penyakit, analisis medical imaging, penemuan obat baru, robot bedah, dan personalisasi perawatan kesehatan.</p>
+            </div>
+
+            <div class="card">
+                <h4>🚗 Transportasi</h4>
+                <p>Mobil self-driving, optimasi rute, manajemen lalu lintas, dan sistem navigasi cerdas.</p>
+            </div>
+
+            <div class="card">
+                <h4>💼 Bisnis & Keuangan</h4>
+                <p>Chatbot customer service, analisis risiko kredit, deteksi fraud, trading algoritmik, dan prediksi pasar.</p>
+            </div>
+
+            <div class="card">
+                <h4>🎓 Pendidikan</h4>
+                <p>Pembelajaran adaptif, tutor virtual, penilaian otomatis, dan personalisasi konten pembelajaran.</p>
+            </div>
+
+            <div class="card">
+                <h4>🎮 Entertainment</h4>
+                <p>Sistem rekomendasi (Netflix, Spotify), game AI, pembuatan konten, dan efek visual.</p>
+            </div>
+
+            <div class="card">
+                <h4>🏭 Manufaktur</h4>
+                <p>Quality control, predictive maintenance, optimasi produksi, dan robot industri.</p>
+            </div>
+
+            <div class="card">
+                <h4>🛡️ Keamanan</h4>
+                <p>Pengenalan wajah, deteksi ancaman siber, surveillance cerdas, dan verifikasi biometrik.</p>
+            </div>
+        </div>
+
+        <div id="future" class="content-section">
+            <h2>Masa Depan AI</h2>
+
+            <h3>Tren & Prediksi</h3>
+            
+            <div class="card">
+                <h4>🚀 AI Generatif</h4>
+                <p>Perkembangan AI yang dapat menghasilkan teks, gambar, video, musik, dan kode. Teknologi seperti GPT, DALL-E, dan Midjourney akan semakin canggih.</p>
+            </div>
+
+            <div class="card">
+                <h4>🤖 AI dalam IoT</h4>
+                <p>Integrasi AI dengan Internet of Things untuk smart homes, smart cities, dan industrial IoT yang lebih cerdas.</p>
+            </div>
+
+            <div class="card">
+                <h4>🧠 Explainable AI (XAI)</h4>
+                <p>Pengembangan AI yang dapat menjelaskan keputusannya, penting untuk kepercayaan dan regulasi.</p>
+            </div>
+
+            <div class="card">
+                <h4>⚖️ AI Ethics & Regulation</h4>
+                <p>Peningkatan fokus pada etika AI, bias, privasi, dan regulasi penggunaan AI.</p>
+            </div>
+
+            <h3>Tantangan</h3>
+            <ul>
+                <li><strong>Bias & Fairness:</strong> Memastikan AI tidak diskriminatif</li>
+                <li><strong>Privacy:</strong> Melindungi data pribadi pengguna</li>
+                <li><strong>Security:</strong> Mencegah penyalahgunaan AI</li>
+                <li><strong>Job Displacement:</strong> Mengatasi dampak otomasi terhadap pekerjaan</li>
+                <li><strong>Energy Consumption:</strong> Mengurangi jejak karbon pelatihan AI</li>
+            </ul>
+
+            <h3>Peluang Karir</h3>
+            <div class="example-box">
+                <strong>💼 Pekerjaan Populer di Bidang AI:</strong>
+                <ul>
+                    <li>AI/Machine Learning Engineer</li>
+                    <li>Data Scientist</li>
+                    <li>Computer Vision Engineer</li>
+                    <li>NLP Engineer</li>
+                    <li>AI Research Scientist</li>
+                    <li>Robotics Engineer</li>
+                    <li>AI Ethics Specialist</li>
+                </ul>
+            </div>
+        </div>
+
+        <footer>
+            <p>© 2025 Belajar AI - Website Edukasi Artificial Intelligence</p>
+            <p>Terus belajar dan eksplorasi dunia AI! 🚀</p>
+        </footer>
+    </div>
+
+    <script>
+        function showSection(sectionId) {
+            const sections = document.querySelectorAll('.content-section');
+            const buttons = document.querySelectorAll('.nav-btn');
+            
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            buttons.forEach(button => {
+                button.classList.remove('active');
+            });
+            
+            document.getElementById(sectionId).classList.add('active');
+            event.target.classList.add('active');
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
